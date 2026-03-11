@@ -2,49 +2,50 @@
 
     public static void main(String[] args) {
 
-        String[] banner = {
-            String.join(" ", getO()[0], getO()[0], getP()[0], getS()[0]),
-            String.join(" ", getO()[1], getO()[1], getP()[1], getS()[1]),
-            String.join(" ", getO()[2], getO()[2], getP()[2], getS()[2]),
-            String.join(" ", getO()[3], getO()[3], getP()[3], getS()[3]),
-            String.join(" ", getO()[4], getO()[4], getP()[4], getS()[4])
-        };
+        String[] oPattern = getOPattern();
+        String[] pPattern = getPPattern();
+        String[] sPattern = getSPattern();
 
-        for (String line : banner) {
-            System.out.println(line);
+        for (int i = 0; i < oPattern.length; i++) {
+            System.out.println(oPattern[i] + "  " + oPattern[i] + "  " + pPattern[i] + "  " + sPattern[i]);
         }
     }
 
-    // Pattern for letter O
-    static String[] getO() {
+    // O Pattern with double **
+    public static String[] getOPattern() {
         return new String[]{
-            " *** ",
-            "*   *",
-            "*   *",
-            "*   *",
-            " *** "
+                "  ***  ",
+                " ** ** ",
+                "**   **",
+                "**   **",
+                "**   **",
+                " ** ** ",
+                "  ***  "
         };
     }
 
-    // Pattern for letter P
-    static String[] getP() {
+    // P Pattern
+    public static String[] getPPattern() {
         return new String[]{
-            "**** ",
-            "*   *",
-            "**** ",
-            "*    ",
-            "*    "
+                "***** ",
+                "**  **",
+                "***** ",
+                "**    ",
+                "**    ",
+                "**    ",
+                "**    "
         };
     }
 
-    // Pattern for letter S
-    static String[] getS() {
-        return new String[]{
-            " ****",
-            "*    ",
-            " *** ",
-            "    *",
-            "**** "
-        };
-    }
+    // S Pattern
+    public static String[] getSPattern() {
+    return new String[]{
+            " **** ",
+            "**    ",
+            "**    ",
+            " **** ",
+            "    **",
+            "    **",
+            " **** "
+    };
 }
